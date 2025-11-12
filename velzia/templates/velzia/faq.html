@@ -1,0 +1,544 @@
+{% extends "velzia/base.html" %}
+
+{% block meta_info %}
+    <title>{{ page_title | default('Preguntas Frecuentes - Velzia') }}</title>
+    <meta name="description" content="{{ meta_description | default('Encuentra respuestas a las preguntas más frecuentes sobre Velzia y nuestros servicios de e-commerce.') }}">
+    <meta name="keywords" content="FAQ, preguntas frecuentes, Velzia, e-commerce, tienda online, soporte">
+{% endblock %}
+
+{% block custom_styles %}
+<style>
+    /* FAQ Specific Styles */
+    .faq-accordion {
+        transition: all 0.3s ease;
+    }
+    
+    .faq-accordion.active {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+    }
+    
+    .faq-accordion.active .faq-icon {
+        transform: rotate(180deg);
+        color: white;
+    }
+    
+    .faq-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    .faq-content.active {
+        max-height: 500px;
+    }
+    
+    .category-card {
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+    }
+    
+    .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .category-icon {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center hero-pattern overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"></div>
+    <div class="absolute inset-0 bg-black/20"></div>
+    
+    <!-- Floating Elements -->
+    <div class="absolute top-20 left-10 w-20 h-20 bg-velzia-primary/20 rounded-full blur-xl floating"></div>
+    <div class="absolute top-40 right-20 w-32 h-32 bg-velzia-secondary/20 rounded-full blur-xl floating" style="animation-delay: -2s;"></div>
+    <div class="absolute bottom-40 left-1/4 w-24 h-24 bg-velzia-accent/20 rounded-full blur-xl floating" style="animation-delay: -4s;"></div>
+    
+    <!-- Content -->
+    <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="space-y-8" data-aos="fade-up">
+            <!-- Badge -->
+            <div class="inline-flex items-center px-4 py-2 rounded-full glass-effect text-sm font-medium text-white/90 mb-6">
+                <i class="fas fa-question-circle mr-2 text-velzia-accent"></i>
+                Centro de Ayuda
+            </div>
+            
+            <!-- Main Headline -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                Preguntas
+                <span class="gradient-text block">Frecuentes</span>
+            </h1>
+            
+            <!-- Subheadline -->
+            <p class="text-xl sm:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                Encuentra respuestas rápidas a las dudas más comunes sobre <strong class="text-white">Velzia</strong> y 
+                <strong class="text-white">nuestros servicios</strong>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Search Section -->
+<section class="py-16 bg-white border-b border-gray-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Search Header -->
+        <div class="text-center mb-8" data-aos="fade-up">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">
+                <i class="fas fa-search text-velzia-primary mr-2"></i>
+                Buscar en Preguntas Frecuentes
+            </h2>
+            <p class="text-gray-600">
+                Encuentra respuestas rápidamente escribiendo palabras clave
+            </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative mb-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="relative">
+                <input 
+                    type="text" 
+                    class="faq-search w-full px-6 py-4 pl-12 pr-12 text-lg border-2 border-gray-200 rounded-2xl focus:border-velzia-primary focus:ring-4 focus:ring-velzia-primary/10 transition-all duration-300 bg-white shadow-sm"
+                    placeholder="Escribe tu pregunta o palabra clave..."
+                    autocomplete="off"
+                >
+                <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-lg"></i>
+                <button class="search-clear absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors hidden">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Search Suggestions -->
+            <div class="search-suggestions absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-xl shadow-lg mt-2 z-10 hidden">
+                <div class="p-4 border-b border-gray-100">
+                    <h4 class="text-sm font-semibold text-gray-700 mb-2">Búsquedas populares:</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="suggestion-item px-3 py-1 bg-gray-100 hover:bg-velzia-primary hover:text-white rounded-full text-sm transition-colors">
+                            crear tienda
+                        </button>
+                        <button class="suggestion-item px-3 py-1 bg-gray-100 hover:bg-velzia-primary hover:text-white rounded-full text-sm transition-colors">
+                            métodos de pago
+                        </button>
+                        <button class="suggestion-item px-3 py-1 bg-gray-100 hover:bg-velzia-primary hover:text-white rounded-full text-sm transition-colors">
+                            personalización
+                        </button>
+                        <button class="suggestion-item px-3 py-1 bg-gray-100 hover:bg-velzia-primary hover:text-white rounded-full text-sm transition-colors">
+                            migrar tienda
+                        </button>
+                        <button class="suggestion-item px-3 py-1 bg-gray-100 hover:bg-velzia-primary hover:text-white rounded-full text-sm transition-colors">
+                            soporte técnico
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-filter mb-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="flex flex-wrap justify-center gap-3">
+                <button class="category-btn active px-6 py-3 rounded-xl font-medium transition-all duration-300 bg-velzia-primary text-white shadow-lg" data-category="all">
+                    <i class="fas fa-th-large mr-2"></i>
+                    Todas las categorías
+                </button>
+                <button class="category-btn px-6 py-3 rounded-xl font-medium transition-all duration-300 bg-white text-gray-700 border border-gray-200 hover:border-velzia-primary hover:text-velzia-primary" data-category="primeros-pasos">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Primeros Pasos
+                </button>
+                <button class="category-btn px-6 py-3 rounded-xl font-medium transition-all duration-300 bg-white text-gray-700 border border-gray-200 hover:border-velzia-primary hover:text-velzia-primary" data-category="funcionalidades">
+                    <i class="fas fa-cogs mr-2"></i>
+                    Funcionalidades
+                </button>
+                <button class="category-btn px-6 py-3 rounded-xl font-medium transition-all duration-300 bg-white text-gray-700 border border-gray-200 hover:border-velzia-primary hover:text-velzia-primary" data-category="pagos-facturacion">
+                    <i class="fas fa-credit-card mr-2"></i>
+                    Pagos y Facturación
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Counter -->
+        <div class="results-counter text-center text-gray-600 mb-4 hidden" data-aos="fade-up" data-aos-delay="300">
+            <span class="results-text"></span>
+        </div>
+
+        <!-- No Results Message -->
+        <div class="no-results text-center py-8 hidden" data-aos="fade-up">
+            <div class="max-w-md mx-auto">
+                <i class="fas fa-search text-4xl text-gray-300 mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">No se encontraron resultados</h3>
+                <p class="text-gray-500 mb-4">
+                    Intenta con otros términos de búsqueda o explora nuestras categorías
+                </p>
+                <button class="clear-search-btn px-6 py-2 bg-velzia-primary text-white rounded-lg hover:bg-velzia-secondary transition-colors">
+                    Limpiar búsqueda
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Categories -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                Categorías de <span class="gradient-text">Ayuda</span>
+            </h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Explora nuestras categorías organizadas para encontrar exactamente lo que necesitas
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Primeros Pasos -->
+            <div class="category-card rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-velzia-primary to-velzia-secondary rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-rocket text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Primeros Pasos</h3>
+                <p class="text-gray-600 mb-6">Configuración inicial, registro y primeros pasos en Velzia</p>
+                <a href="#primeros-pasos" class="inline-flex items-center text-velzia-primary font-semibold hover:text-velzia-secondary transition-colors">
+                    Ver preguntas <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            
+            <!-- Funcionalidades -->
+            <div class="category-card rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-velzia-secondary to-velzia-accent rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-cogs text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Funcionalidades</h3>
+                <p class="text-gray-600 mb-6">Características avanzadas, personalización y herramientas</p>
+                <a href="#funcionalidades" class="inline-flex items-center text-velzia-primary font-semibold hover:text-velzia-secondary transition-colors">
+                    Ver preguntas <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            
+            <!-- Pagos y Facturación -->
+            <div class="category-card rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-velzia-accent to-velzia-primary rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-credit-card text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Pagos y Facturación</h3>
+                <p class="text-gray-600 mb-6">Planes, métodos de pago, facturación y renovaciones</p>
+                <a href="#pagos-facturacion" class="inline-flex items-center text-velzia-primary font-semibold hover:text-velzia-secondary transition-colors">
+                    Ver preguntas <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Sections -->
+<section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Primeros Pasos -->
+        <div id="primeros-pasos" class="mb-16" data-aos="fade-up">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-velzia-primary/10 text-velzia-primary font-semibold mb-4">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Primeros Pasos
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900">Comenzando con Velzia</h2>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="faq-item border border-gray-200 rounded-xl overflow-hidden" data-category="primeros-pasos" data-keywords="crear tienda primera registro plan configurar diseño productos lanzar">
+                    <button class="faq-accordion w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex items-center justify-between">
+                        <span class="font-semibold text-gray-900">¿Cómo creo mi primera tienda en Velzia?</span>
+                        <i class="fas fa-chevron-down faq-icon text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content bg-gray-50">
+                        <div class="px-6 py-4 text-gray-700">
+                            <p>Crear tu primera tienda es muy sencillo:</p>
+                            <ol class="list-decimal list-inside mt-2 space-y-1">
+                                <li>Regístrate con tu email</li>
+                                <li>Elige tu plan preferido</li>
+                                <li>Configura los datos básicos de tu tienda</li>
+                                <li>Personaliza el diseño con nuestros templates</li>
+                                <li>Agrega tus primeros productos</li>
+                                <li>¡Lanza tu tienda al mundo!</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item border border-gray-200 rounded-xl overflow-hidden" data-category="primeros-pasos" data-keywords="conocimientos técnicos programación código editor visual intuitivo tutoriales soporte">
+                    <button class="faq-accordion w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex items-center justify-between">
+                        <span class="font-semibold text-gray-900">¿Necesito conocimientos técnicos para usar Velzia?</span>
+                        <i class="fas fa-chevron-down faq-icon text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content bg-gray-50">
+                        <div class="px-6 py-4 text-gray-700">
+                            <p>¡Para nada! Velzia está específicamente diseñado para emprendedores y empresarios, no para programadores. Nuestra plataforma es tan intuitiva que puedes tener tu tienda funcionando en minutos, sin escribir una sola línea de código.</p>
+                            <p class="mt-3"><strong>Lo que hace Velzia especial:</strong></p>
+                            <ul class="list-disc list-inside mt-2 space-y-1">
+                                <li>Interfaz visual súper intuitiva</li>
+                                <li>Configuración guiada paso a paso</li>
+                                <li>Plantillas listas para usar</li>
+                                <li>Soporte experto cuando lo necesites</li>
+                                <li>Tutoriales y recursos de aprendizaje</li>
+                            </ul>
+                            <p class="mt-3 text-sm bg-green-50 border-l-4 border-green-400 p-3 rounded">
+                                <strong>✨ Enfócate en vender:</strong> Mientras tú te concentras en hacer crecer tu negocio, nosotros nos encargamos de toda la tecnología. ¡Es así de simple!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item border border-gray-200 rounded-xl overflow-hidden" data-category="primeros-pasos" data-keywords="migrar tienda existente shopify woocommerce magento herramientas migración datos desarrollo soporte">
+                    <button class="faq-accordion w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex items-center justify-between">
+                        <span class="font-semibold text-gray-900">¿Puedo migrar mi tienda existente a Velzia?</span>
+                        <i class="fas fa-chevron-down faq-icon text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content bg-gray-50">
+                        <div class="px-6 py-4 text-gray-700">
+                            <p>¡Absolutamente! Velzia facilita la migración desde cualquier plataforma existente. Nuestro equipo especializado te acompaña en todo el proceso para garantizar una transición perfecta sin pérdida de datos ni interrupciones en tus ventas.</p>
+                            <p class="mt-3"><strong>Nuestro proceso de migración incluye:</strong></p>
+                            <ul class="list-disc list-inside mt-2 space-y-1">
+                                <li>Análisis completo de tu tienda actual</li>
+                                <li>Migración segura de productos, clientes y pedidos</li>
+                                <li>Preservación del SEO y URLs</li>
+                                <li>Configuración optimizada en Velzia</li>
+                                <li>Soporte durante y después de la migración</li>
+                            </ul>
+                            <p class="mt-3 text-sm bg-green-50 border-l-4 border-green-400 p-3 rounded">
+                                <strong>Migración GRATUITA garantizada:</strong> Nuestro equipo especializado garantiza una transición perfecta sin pérdida de datos. 
+                                <a href="mailto:migracion@velzia.com" class="text-blue-600 hover:text-blue-800 font-medium">Solicita tu migración gratuita</a> o 
+                                <a href="tel:+1234567890" class="text-blue-600 hover:text-blue-800 font-medium">llama ahora: +123-456-7890</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Funcionalidades -->
+        <div id="funcionalidades" class="mb-16" data-aos="fade-up">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-velzia-secondary/10 text-velzia-secondary font-semibold mb-4">
+                    <i class="fas fa-cogs mr-2"></i>
+                    Funcionalidades
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900">Características Avanzadas</h2>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="faq-item border border-gray-200 rounded-xl overflow-hidden" data-category="funcionalidades" data-keywords="métodos pago tarjetas crédito débito paypal transferencias móviles criptomonedas bitcoin">
+                    <button class="faq-accordion w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex items-center justify-between">
+                        <span class="font-semibold text-gray-900">¿Qué métodos de pago acepta Velzia?</span>
+                        <i class="fas fa-chevron-down faq-icon text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content bg-gray-50">
+                        <div class="px-6 py-4 text-gray-700">
+                            <p>Velzia ofrece una amplia gama de métodos de pago para maximizar las conversiones de tu tienda:</p>
+                            <ul class="list-disc list-inside mt-3 space-y-2">
+                                <li><strong>Tarjetas de crédito/débito:</strong> Visa, Mastercard y principales tarjetas</li>
+                                <li><strong>PayPal:</strong> Próximamente disponible</li>
+                                <li><strong>Pagos móviles:</strong> Apple Pay, Google Pay (en implementación)</li>
+                                <li><strong>Transferencias bancarias:</strong> Disponible según tu región</li>
+                                <li><strong>Otros métodos:</strong> Constantemente agregamos nuevas opciones</li>
+                            </ul>
+                            <p class="mt-3 text-sm bg-green-50 border-l-4 border-green-400 p-3 rounded">
+                                <strong>Consulta personalizada GRATUITA:</strong> Nuestro equipo te ayudará a configurar los métodos de pago más efectivos para tu mercado específico. 
+                                <a href="mailto:ventas@velzia.com" class="text-blue-600 hover:text-blue-800 font-medium">Contacta a ventas@velzia.com</a> o 
+                                <a href="tel:+1234567890" class="text-blue-600 hover:text-blue-800 font-medium">llama al +123-456-7890</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item border border-gray-200 rounded-xl overflow-hidden" data-category="funcionalidades" data-keywords="personalizar diseño editor visual templates colores fuentes css responsive seo">
+                    <button class="faq-accordion w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex items-center justify-between">
+                        <span class="font-semibold text-gray-900">¿Puedo personalizar completamente el diseño de mi tienda?</span>
+                        <i class="fas fa-chevron-down faq-icon text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content bg-gray-50">
+                        <div class="px-6 py-4 text-gray-700">
+                            <p>Velzia te proporciona herramientas avanzadas de personalización para crear una tienda que refleje perfectamente tu marca:</p>
+                            <ul class="list-disc list-inside mt-3 space-y-2">
+                                <li><strong>Editor visual intuitivo:</strong> Personaliza tu tienda sin conocimientos técnicos</li>
+                                <li><strong>Biblioteca de plantillas premium:</strong> Diseños profesionales y modernos</li>
+                                <li><strong>Personalización completa de marca:</strong> Colores, tipografías y elementos visuales</li>
+                                <li><strong>Gestión de assets:</strong> Logotipos, imágenes y recursos multimedia</li>
+                                <li><strong>CSS avanzado:</strong> Control total para desarrolladores</li>
+                                <li><strong>Responsive design:</strong> Optimización automática para todos los dispositivos</li>
+                            </ul>
+                            <p class="mt-3 text-sm bg-green-50 border-l-4 border-green-400 p-3 rounded">
+                                <strong>Servicios de diseño INCLUIDOS:</strong> Nuestro equipo puede ayudarte con servicios de diseño personalizados para crear una experiencia única para tu marca. 
+                                <a href="mailto:diseno@velzia.com" class="text-blue-600 hover:text-blue-800 font-medium">Solicita tu consulta gratuita</a> o 
+                                <a href="#" class="text-blue-600 hover:text-blue-800 font-medium" onclick="openChat()">chatea con nosotros ahora</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item border border-gray-200 rounded-xl overflow-hidden" data-category="funcionalidades" data-keywords="inventario logística stock alertas variantes productos envíos seguimiento devoluciones">
+                    <button class="faq-accordion w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex items-center justify-between">
+                        <span class="font-semibold text-gray-900">¿Velzia maneja inventario y logística?</span>
+                        <i class="fas fa-chevron-down faq-icon text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content bg-gray-50">
+                        <div class="px-6 py-4 text-gray-700">
+                            <p>Velzia incluye un sistema completo de gestión de inventario diseñado para optimizar tus operaciones:</p>
+                            <ul class="list-disc list-inside mt-3 space-y-2">
+                                <li><strong>Control de stock en tiempo real:</strong> Seguimiento automático de inventario</li>
+                                <li><strong>Alertas inteligentes:</strong> Notificaciones de stock bajo y reabastecimiento</li>
+                                <li><strong>Gestión avanzada de variantes:</strong> Tallas, colores, materiales y más</li>
+                                <li><strong>Reportes detallados:</strong> Análisis de ventas y rotación de productos</li>
+                                <li><strong>Integración con proveedores:</strong> Automatización de pedidos</li>
+                                <li><strong>Códigos de barras:</strong> Gestión profesional de productos</li>
+                            </ul>
+                            <p class="mt-3 text-sm bg-green-50 border-l-4 border-green-400 p-3 rounded">
+                                <strong>Configuración GRATUITA incluida:</strong> Nuestro equipo puede ayudarte a configurar y optimizar tu sistema de inventario para máxima eficiencia. 
+                                <a href="mailto:soporte@velzia.com" class="text-blue-600 hover:text-blue-800 font-medium">Agenda tu sesión de configuración</a> o 
+                                <a href="#demo" class="text-blue-600 hover:text-blue-800 font-medium">solicita una demo personalizada</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pagos y Facturación -->
+        <div id="pagos-facturacion" class="mb-16" data-aos="fade-up">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-velzia-accent/10 text-velzia-accent font-semibold mb-4">
+                    <i class="fas fa-credit-card mr-2"></i>
+                    Pagos y Facturación
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900">Planes y Facturación</h2>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="faq-item border border-gray-200 rounded-xl overflow-hidden" data-category="pagos-facturacion" data-keywords="planes starter professional enterprise custom precios facturación prueba gratuita">
+                    <button class="faq-accordion w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex items-center justify-between">
+                        <span class="font-semibold text-gray-900">¿Qué planes ofrece Velzia?</span>
+                        <i class="fas fa-chevron-down faq-icon text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content bg-gray-50">
+                        <div class="px-6 py-4 text-gray-700">
+                            <p>Velzia ofrece planes flexibles diseñados para impulsar el crecimiento de tu negocio, desde emprendedores hasta grandes empresas:</p>
+                            <ul class="list-disc list-inside mt-3 space-y-2">
+                                <li><strong>Plan Starter:</strong> Perfecto para nuevos emprendedores - ¡Comienza gratis!</li>
+                                <li><strong>Plan Growth:</strong> Para negocios en expansión con herramientas avanzadas</li>
+                                <li><strong>Plan Pro:</strong> Funcionalidades premium para maximizar ventas</li>
+                                <li><strong>Plan Enterprise:</strong> Soluciones personalizadas para grandes volúmenes</li>
+                            </ul>
+                            <p class="mt-3"><strong>🎁 Beneficios incluidos en todos los planes:</strong></p>
+                            <ul class="list-disc list-inside mt-2 space-y-1">
+                                <li>Prueba gratuita de 14 días</li>
+                                <li>Soporte técnico especializado</li>
+                                <li>Actualizaciones automáticas</li>
+                                <li>Seguridad y respaldos incluidos</li>
+                            </ul>
+                            <p class="mt-3 text-sm bg-green-50 border-l-4 border-green-400 p-3 rounded">
+                                <strong>Demo GRATUITA personalizada:</strong> Nuestro equipo comercial te ayudará a elegir el plan perfecto para tu negocio y presupuesto. 
+                                <a href="mailto:ventas@velzia.com?subject=Solicitud de Demo" class="text-blue-600 hover:text-blue-800 font-medium">Agenda tu demo gratuita</a> o 
+                                <a href="#" class="text-blue-600 hover:text-blue-800 font-medium" onclick="scheduleCall()">programa una llamada</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item border border-gray-200 rounded-xl overflow-hidden" data-category="pagos-facturacion" data-keywords="cambiar plan actualizar degradar panel control facturación proporcional">
+                    <button class="faq-accordion w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex items-center justify-between">
+                        <span class="font-semibold text-gray-900">¿Puedo cambiar de plan en cualquier momento?</span>
+                        <i class="fas fa-chevron-down faq-icon text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content bg-gray-50">
+                        <div class="px-6 py-4 text-gray-700">
+                            <p>¡Por supuesto! Velzia está diseñado para crecer contigo. Puedes actualizar o cambiar tu plan en cualquier momento para adaptarse a las necesidades de tu negocio, ya sea que estés escalando o ajustando tu operación.</p>
+                            <p class="mt-3"><strong>Flexibilidad total:</strong></p>
+                            <ul class="list-disc list-inside mt-2 space-y-1">
+                                <li>Cambios inmediatos de plan</li>
+                                <li>Facturación proporcional automática</li>
+                                <li>Sin penalizaciones por cambios</li>
+                                <li>Asesoría para elegir el plan ideal</li>
+                                <li>Pruebas gratuitas de planes superiores</li>
+                            </ul>
+                            <p class="mt-3 text-sm bg-green-50 border-l-4 border-green-400 p-3 rounded">
+                                <strong>Asesoría GRATUITA de crecimiento:</strong> Nuestro equipo comercial te ayudará a encontrar el plan perfecto para tu etapa de crecimiento. 
+                                <a href="mailto:crecimiento@velzia.com" class="text-blue-600 hover:text-blue-800 font-medium">Habla con un asesor</a> o 
+                                <a href="#" class="text-blue-600 hover:text-blue-800 font-medium" onclick="requestCallback()">solicita que te llamemos</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item border border-gray-200 rounded-xl overflow-hidden" data-category="pagos-facturacion" data-keywords="soporte técnico chat email telefónico ayuda asistencia">
+                    <button class="faq-accordion w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex items-center justify-between">
+                        <span class="font-semibold text-gray-900">¿Qué tipo de soporte técnico incluye Velzia?</span>
+                        <i class="fas fa-chevron-down faq-icon text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content bg-gray-50">
+                        <div class="px-6 py-4 text-gray-700">
+                            <p>En Velzia, tu éxito es nuestra prioridad. Ofrecemos soporte técnico integral para que nunca te sientas solo en tu camino emprendedor:</p>
+                            <ul class="list-disc list-inside mt-3 space-y-2">
+                                <li><strong>Chat en vivo:</strong> Respuesta inmediata durante horario comercial</li>
+                                <li><strong>Soporte por email:</strong> Respuesta garantizada en menos de 4 horas</li>
+                                <li><strong>Centro de conocimiento:</strong> Guías paso a paso y video tutoriales</li>
+                                <li><strong>Soporte telefónico prioritario:</strong> Línea directa para planes Pro y Enterprise</li>
+                                <li><strong>Sesiones de onboarding:</strong> Configuración personalizada incluida</li>
+                                <li><strong>Comunidad de usuarios:</strong> Networking y mejores prácticas</li>
+                            </ul>
+                            <p class="mt-3 text-sm bg-green-50 border-l-4 border-green-400 p-3 rounded">
+                                <strong>Compromiso con tu éxito:</strong> Nuestro equipo de expertos en e-commerce te acompañará desde la configuración inicial hasta el crecimiento de tu negocio. ¡Tu éxito es nuestro éxito!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Support Section -->
+<section class="py-20 bg-gradient-to-br from-gray-800 to-gray-900">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div data-aos="fade-up">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+                ¿No encontraste lo que buscabas?
+            </h2>
+            <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+                Nuestro equipo de soporte está disponible 24/7 para ayudarte con cualquier pregunta
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/velzia/contact" class="inline-flex items-center px-8 py-4 bg-white text-velzia-primary font-semibold rounded-xl hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-envelope mr-2"></i>
+                    Contactar Soporte
+                </a>
+                <a href="#" class="inline-flex items-center px-8 py-4 bg-white/10 text-white font-semibold rounded-xl hover:bg-white/20 transition-colors backdrop-blur-sm">
+                    <i class="fas fa-comments mr-2"></i>
+                    Chat en Vivo
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block custom_scripts %}
+<!-- Incluir el archivo JavaScript específico para FAQ -->
+<script src="{{ url_for('static', filename='js/pages/faq.js') }}?v=6.0"></script>
+
+<script>
+    // Inicializar la página FAQ cuando el DOM esté listo
+    document.addEventListener('DOMContentLoaded', function() {
+        // Inicializar la clase VelziaFAQPage
+        const faqPage = new VelziaFAQPage();
+        faqPage.init();
+    });
+</script>
+{% endblock %}

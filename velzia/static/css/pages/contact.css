@@ -1,0 +1,459 @@
+/**
+ * Velzia - Página de Contacto
+ * Estilos específicos para la página de contacto
+ */
+
+/* === HERO CONTACTO === */
+.contact-hero {
+    background: var(--velzia-gradient-bg);
+    padding: var(--velzia-spacing-4xl) 0 var(--velzia-spacing-2xl);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    scroll-margin-top: 64px; /* Para navegación con anclas */
+}
+
+.contact-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--velzia-hero-pattern);
+    opacity: 0.1;
+}
+
+.contact-hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--velzia-spacing-lg);
+    position: relative;
+    z-index: 2;
+}
+
+.contact-hero-title {
+    font-size: var(--velzia-font-size-4xl);
+    font-weight: var(--velzia-font-weight-bold);
+    color: var(--velzia-text-primary);
+    margin-bottom: var(--velzia-spacing-lg);
+}
+
+.contact-hero-subtitle {
+    font-size: var(--velzia-font-size-xl);
+    color: var(--velzia-text-secondary);
+    line-height: 1.6;
+}
+
+/* === GRID PRINCIPAL === */
+.contact-main {
+    padding: var(--velzia-spacing-4xl) 0;
+    background: var(--velzia-bg-primary);
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--velzia-spacing-lg);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--velzia-spacing-4xl);
+    align-items: start;
+}
+
+/* === INFORMACIÓN DE CONTACTO === */
+.contact-info {
+    background: var(--velzia-glass-bg);
+    backdrop-filter: var(--velzia-glass-blur);
+    border: var(--velzia-glass-border);
+    border-radius: var(--velzia-border-radius-lg);
+    padding: var(--velzia-spacing-2xl);
+    height: fit-content;
+}
+
+.contact-info-title {
+    font-size: var(--velzia-font-size-2xl);
+    font-weight: var(--velzia-font-weight-bold);
+    color: var(--velzia-text-primary);
+    margin-bottom: var(--velzia-spacing-xl);
+}
+
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--velzia-spacing-lg);
+    margin-bottom: var(--velzia-spacing-xl);
+    padding: var(--velzia-spacing-lg);
+    border-radius: var(--velzia-border-radius-md);
+    transition: all var(--velzia-transition-fast);
+}
+
+.contact-info-item:hover {
+    background-color: rgba(99, 102, 241, 0.05);
+    transform: translateX(5px);
+}
+
+.contact-info-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--velzia-gradient-primary);
+    border-radius: var(--velzia-border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: var(--velzia-font-size-xl);
+    flex-shrink: 0;
+}
+
+.contact-info-content h3 {
+    font-size: var(--velzia-font-size-lg);
+    font-weight: var(--velzia-font-weight-semibold);
+    color: var(--velzia-text-primary);
+    margin: 0 0 var(--velzia-spacing-xs);
+}
+
+.contact-info-content p {
+    color: var(--velzia-text-secondary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.contact-info-content a {
+    color: var(--velzia-primary);
+    text-decoration: none;
+    transition: color var(--velzia-transition-fast);
+}
+
+.contact-info-content a:hover {
+    color: #5a5fcf;
+    text-decoration: underline;
+}
+
+/* === FORMULARIO DE CONTACTO === */
+.contact-form-container {
+    background: var(--velzia-glass-bg);
+    backdrop-filter: var(--velzia-glass-blur);
+    border: var(--velzia-glass-border);
+    border-radius: var(--velzia-border-radius-lg);
+    padding: var(--velzia-spacing-2xl);
+}
+
+.contact-form-title {
+    font-size: var(--velzia-font-size-2xl);
+    font-weight: var(--velzia-font-weight-bold);
+    color: var(--velzia-text-primary);
+    margin-bottom: var(--velzia-spacing-xl);
+    text-align: center;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--velzia-spacing-lg);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--velzia-spacing-lg);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--velzia-spacing-sm);
+}
+
+.form-label {
+    font-weight: var(--velzia-font-weight-medium);
+    color: var(--velzia-text-primary);
+    font-size: var(--velzia-font-size-sm);
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+    padding: var(--velzia-spacing-md);
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: var(--velzia-border-radius-md);
+    font-size: var(--velzia-font-size-base);
+    font-family: var(--velzia-font-family);
+    background-color: var(--velzia-bg-primary);
+    color: var(--velzia-text-primary);
+    transition: all var(--velzia-transition-fast);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    outline: none;
+    border-color: var(--velzia-primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-submit {
+    background: var(--velzia-gradient-primary);
+    color: white;
+    border: none;
+    padding: var(--velzia-spacing-lg) var(--velzia-spacing-2xl);
+    border-radius: var(--velzia-border-radius-md);
+    font-weight: var(--velzia-font-weight-semibold);
+    font-size: var(--velzia-font-size-base);
+    cursor: pointer;
+    transition: all var(--velzia-transition-normal);
+    margin-top: var(--velzia-spacing-lg);
+}
+
+.form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--velzia-shadow-lg);
+}
+
+.form-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* === ESTADOS DE VALIDACIÓN === */
+.form-input.valid,
+.form-textarea.valid,
+.form-select.valid {
+    border-color: var(--velzia-success);
+}
+
+.form-input.invalid,
+.form-textarea.invalid,
+.form-select.invalid {
+    border-color: var(--velzia-error);
+}
+
+.form-feedback {
+    font-size: var(--velzia-font-size-sm);
+    margin-top: var(--velzia-spacing-xs);
+}
+
+.form-feedback.valid {
+    color: var(--velzia-success);
+}
+
+.form-feedback.invalid {
+    color: var(--velzia-error);
+}
+
+/* === MAPA Y UBICACIÓN === */
+.contact-map-section {
+    padding: var(--velzia-spacing-4xl) 0;
+    background: var(--velzia-bg-secondary);
+}
+
+.contact-map-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--velzia-spacing-lg);
+}
+
+.contact-map-title {
+    font-size: var(--velzia-font-size-3xl);
+    font-weight: var(--velzia-font-weight-bold);
+    color: var(--velzia-text-primary);
+    text-align: center;
+    margin-bottom: var(--velzia-spacing-2xl);
+}
+
+.contact-map {
+    background: var(--velzia-glass-bg);
+    backdrop-filter: var(--velzia-glass-blur);
+    border: var(--velzia-glass-border);
+    border-radius: var(--velzia-border-radius-lg);
+    padding: var(--velzia-spacing-xl);
+    text-align: center;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--velzia-text-secondary);
+}
+
+/* === HORARIOS DE ATENCIÓN === */
+.contact-hours {
+    background: var(--velzia-glass-bg);
+    backdrop-filter: var(--velzia-glass-blur);
+    border: var(--velzia-glass-border);
+    border-radius: var(--velzia-border-radius-lg);
+    padding: var(--velzia-spacing-xl);
+    margin-top: var(--velzia-spacing-xl);
+}
+
+.contact-hours-title {
+    font-size: var(--velzia-font-size-xl);
+    font-weight: var(--velzia-font-weight-bold);
+    color: var(--velzia-text-primary);
+    margin-bottom: var(--velzia-spacing-lg);
+    text-align: center;
+}
+
+.hours-list {
+    display: grid;
+    gap: var(--velzia-spacing-md);
+}
+
+.hours-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--velzia-spacing-sm) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.hours-item:last-child {
+    border-bottom: none;
+}
+
+.hours-day {
+    font-weight: var(--velzia-font-weight-medium);
+    color: var(--velzia-text-primary);
+}
+
+.hours-time {
+    color: var(--velzia-text-secondary);
+}
+
+.hours-time.closed {
+    color: var(--velzia-error);
+    font-style: italic;
+}
+
+/* === FAQ RÁPIDAS === */
+.contact-faq {
+    padding: var(--velzia-spacing-4xl) 0;
+    background: var(--velzia-bg-primary);
+}
+
+.contact-faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--velzia-spacing-lg);
+}
+
+.contact-faq-title {
+    font-size: var(--velzia-font-size-3xl);
+    font-weight: var(--velzia-font-weight-bold);
+    color: var(--velzia-text-primary);
+    text-align: center;
+    margin-bottom: var(--velzia-spacing-2xl);
+}
+
+.contact-faq-subtitle {
+    font-size: var(--velzia-font-size-lg);
+    color: var(--velzia-text-secondary);
+    text-align: center;
+    margin-bottom: var(--velzia-spacing-2xl);
+    line-height: 1.6;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: var(--velzia-spacing-2xl);
+    }
+    
+    .contact-info {
+        order: 2;
+    }
+    
+    .contact-form-container {
+        order: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-hero {
+        padding: calc(var(--velzia-spacing-2xl) + 80px) 0 var(--velzia-spacing-xl);
+    }
+    
+    .contact-hero-title {
+        font-size: var(--velzia-font-size-3xl);
+    }
+    
+    .contact-hero-subtitle {
+        font-size: var(--velzia-font-size-lg);
+    }
+    
+    .contact-main,
+    .contact-map-section,
+    .contact-faq {
+        padding: var(--velzia-spacing-2xl) 0;
+    }
+    
+    .contact-info,
+    .contact-form-container {
+        padding: var(--velzia-spacing-lg);
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: var(--velzia-spacing-md);
+    }
+    
+    .contact-info-item {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--velzia-spacing-md);
+    }
+    
+    .contact-info-icon {
+        align-self: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-hero {
+        padding: calc(var(--velzia-spacing-xl) + 72px) 0 var(--velzia-spacing-lg);
+    }
+    
+    .contact-hero-content,
+    .contact-container,
+    .contact-map-container,
+    .contact-faq-container {
+        padding: 0 var(--velzia-spacing-md);
+    }
+    
+    .contact-hero-title {
+        font-size: var(--velzia-font-size-2xl);
+    }
+    
+    .contact-info,
+    .contact-form-container,
+    .contact-map {
+        padding: var(--velzia-spacing-md);
+    }
+    
+    .contact-info-title,
+    .contact-form-title {
+        font-size: var(--velzia-font-size-xl);
+    }
+    
+    .form-submit {
+        width: 100%;
+        padding: var(--velzia-spacing-md);
+    }
+    
+    .hours-item {
+        flex-direction: column;
+        gap: var(--velzia-spacing-xs);
+        text-align: center;
+    }
+}

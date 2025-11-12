@@ -1,0 +1,116 @@
+/**
+ * Velzia - Variables CSS
+ * Definición centralizada de colores, tipografías, espaciados y otros valores de diseño
+ */
+
+:root {
+    /* === COLORES PRINCIPALES === */
+    --velzia-primary: #1e293b;
+    --velzia-secondary: #334155;
+    --velzia-accent: #475569;
+    
+    /* === COLORES DE GRADIENTES === */
+    --velzia-gradient-primary: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+    --velzia-gradient-bg: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+    --velzia-gradient-divider: linear-gradient(90deg, transparent, #6366f1, transparent);
+    
+    /* === COLORES DE ESTADO === */
+    --velzia-success: #10b981;
+    --velzia-warning: #f59e0b;
+    --velzia-error: #ef4444;
+    --velzia-info: #06b6d4;
+    
+    /* === COLORES DE TEXTO === */
+    --velzia-text-primary: #1f2937;
+    --velzia-text-secondary: #6b7280;
+    --velzia-text-muted: #9ca3af;
+    --velzia-text-white: #ffffff;
+    
+    /* === COLORES DE FONDO === */
+    --velzia-bg-primary: #ffffff;
+    --velzia-bg-secondary: #f9fafb;
+    --velzia-bg-dark: #111827;
+    --velzia-bg-overlay: rgba(0, 0, 0, 0.5);
+    
+    /* === EFECTOS DE VIDRIO === */
+    --velzia-glass-bg: rgba(255, 255, 255, 0.15);
+    --velzia-glass-border: rgba(255, 255, 255, 0.3);
+    --velzia-glass-backdrop: blur(10px);
+    
+    /* === TIPOGRAFÍA === */
+    --velzia-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --velzia-font-size-xs: 0.75rem;
+    --velzia-font-size-sm: 0.875rem;
+    --velzia-font-size-base: 1rem;
+    --velzia-font-size-lg: 1.125rem;
+    --velzia-font-size-xl: 1.25rem;
+    --velzia-font-size-2xl: 1.5rem;
+    --velzia-font-size-3xl: 1.875rem;
+    --velzia-font-size-4xl: 2.25rem;
+    --velzia-font-size-5xl: 3rem;
+    
+    /* === PESOS DE FUENTE === */
+    --velzia-font-weight-light: 300;
+    --velzia-font-weight-normal: 400;
+    --velzia-font-weight-medium: 500;
+    --velzia-font-weight-semibold: 600;
+    --velzia-font-weight-bold: 700;
+    --velzia-font-weight-extrabold: 800;
+    --velzia-font-weight-black: 900;
+    
+    /* === ESPACIADO === */
+    --velzia-spacing-xs: 0.25rem;
+    --velzia-spacing-sm: 0.5rem;
+    --velzia-spacing-md: 1rem;
+    --velzia-spacing-lg: 1.5rem;
+    --velzia-spacing-xl: 2rem;
+    --velzia-spacing-2xl: 3rem;
+    --velzia-spacing-3xl: 4rem;
+    --velzia-spacing-4xl: 6rem;
+    
+    /* === BORDES === */
+    --velzia-border-radius-sm: 0.375rem;
+    --velzia-border-radius-md: 0.5rem;
+    --velzia-border-radius-lg: 0.75rem;
+    --velzia-border-radius-xl: 1rem;
+    --velzia-border-radius-full: 9999px;
+    
+    /* === SOMBRAS === */
+    --velzia-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --velzia-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --velzia-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --velzia-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --velzia-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    
+    /* === TRANSICIONES === */
+    --velzia-transition-fast: 0.15s ease-out;
+    --velzia-transition-normal: 0.3s ease;
+    --velzia-transition-slow: 0.5s ease-in-out;
+    
+    /* === Z-INDEX === */
+    --velzia-z-dropdown: 1000;
+    --velzia-z-sticky: 1020;
+    --velzia-z-fixed: 1030;
+    --velzia-z-modal-backdrop: 1040;
+    --velzia-z-modal: 1050;
+    --velzia-z-popover: 1060;
+    --velzia-z-tooltip: 1070;
+    
+    /* === BREAKPOINTS (para uso en media queries) === */
+    --velzia-breakpoint-sm: 640px;
+    --velzia-breakpoint-md: 768px;
+    --velzia-breakpoint-lg: 1024px;
+    --velzia-breakpoint-xl: 1280px;
+    --velzia-breakpoint-2xl: 1536px;
+}
+
+/* === VARIABLES ESPECÍFICAS PARA MODO OSCURO === */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --velzia-text-primary: #f9fafb;
+        --velzia-text-secondary: #d1d5db;
+        --velzia-text-muted: #9ca3af;
+        --velzia-bg-primary: #111827;
+        --velzia-bg-secondary: #1f2937;
+    }
+}

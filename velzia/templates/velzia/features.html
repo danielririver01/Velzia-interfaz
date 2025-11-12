@@ -1,0 +1,339 @@
+{% extends "velzia/base.html" %}
+
+{% block title %}Características - Velzia{% endblock %}
+
+{% block meta_description %}Descubre todas las características profesionales de Velzia: gestión de productos, diseño personalizable, pagos seguros, analytics avanzados y mucho más.{% endblock %}
+
+{% block meta_keywords %}características velzia, funcionalidades ecommerce, gestión productos, pagos seguros, analytics, marketing digital{% endblock %}
+
+{% block og_title %}Características Profesionales - Velzia{% endblock %}
+{% block og_description %}Explora las herramientas avanzadas que hacen de Velzia la plataforma líder en e-commerce. Gestión completa para tu tienda online.{% endblock %}
+
+{% block custom_styles %}
+<style>
+    /* Estilos específicos para la página de características */
+    .feature-card {
+        background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        border-color: rgba(var(--velzia-primary-rgb), 0.3);
+    }
+    
+    .feature-icon {
+        background: linear-gradient(135deg, var(--velzia-primary) 0%, var(--velzia-secondary) 100%);
+        box-shadow: 0 8px 20px rgba(var(--velzia-primary-rgb), 0.3);
+    }
+    
+    .section-divider {
+        height: 4px;
+        background: linear-gradient(90deg, var(--velzia-primary) 0%, var(--velzia-secondary) 100%);
+        border-radius: 2px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative pt-24 pb-16 hero-pattern overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-velzia-primary opacity-10 rounded-full blur-3xl floating"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-velzia-secondary opacity-10 rounded-full blur-3xl floating" style="animation-delay: -3s;"></div>
+    </div>
+    
+    <!-- Soft Dark Overlay -->
+    <div class="absolute inset-0 bg-black/20"></div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+                Características
+                <span class="block gradient-text">Profesionales</span>
+            </h1>
+            <div class="bg-white/40 backdrop-blur-sm px-6 py-4 rounded-xl border border-white/30 mb-8 max-w-4xl mx-auto">
+                <p class="text-xl md:text-2xl text-gray-800 leading-relaxed">
+                    Descubre todas las herramientas avanzadas que hacen de Velzia 
+                    <span class="text-gray-900 font-semibold">la plataforma líder en e-commerce</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Features Grid -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Funcionalidades Principales</h2>
+            <div class="section-divider w-24 mx-auto mb-6"></div>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Todo lo que necesitas para crear, gestionar y hacer crecer tu tienda online profesional
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Gestión de Productos -->
+            <div class="feature-card p-8 rounded-2xl border border-gray-200" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-box text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Gestión de Productos</h3>
+                <p class="text-gray-600 mb-6">
+                    Administra tu inventario con facilidad. Carga productos masivamente, gestiona variantes, 
+                    controla stock y organiza por categorías.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Carga masiva de productos</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Gestión de variantes y opciones</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Control de inventario en tiempo real</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Categorización avanzada</li>
+                </ul>
+            </div>
+
+            <!-- Diseño Personalizable -->
+            <div class="feature-card p-8 rounded-2xl border border-gray-200" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-palette text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Diseño Personalizable</h3>
+                <p class="text-gray-600 mb-6">
+                    Crea una tienda única con nuestro editor visual. Personaliza colores, fuentes, 
+                    layouts y componentes sin conocimientos técnicos.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Editor visual drag & drop</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Temas profesionales</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Responsive automático</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Personalización de marca</li>
+                </ul>
+            </div>
+
+            <!-- Pagos Seguros -->
+            <div class="feature-card p-8 rounded-2xl border border-gray-200" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-credit-card text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Pagos Seguros</h3>
+                <p class="text-gray-600 mb-6">
+                    Integración completa con pasarelas de pago colombianas. Acepta tarjetas, 
+                    transferencias y pagos en efectivo.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>MercadoPago integrado</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Pagos con tarjeta</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Transferencias bancarias</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Seguridad SSL</li>
+                </ul>
+            </div>
+
+            <!-- Analytics Avanzados -->
+            <div class="feature-card p-8 rounded-2xl border border-gray-200" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-chart-line text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Analytics Avanzados</h3>
+                <p class="text-gray-600 mb-6">
+                    Toma decisiones informadas con reportes detallados de ventas, 
+                    comportamiento de clientes y rendimiento de productos.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Dashboard en tiempo real</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Reportes de ventas</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Análisis de clientes</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>KPIs personalizados</li>
+                </ul>
+            </div>
+
+            <!-- Gestión de Clientes -->
+            <div class="feature-card p-8 rounded-2xl border border-gray-200" data-aos="fade-up" data-aos-delay="500">
+                <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-users text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Gestión de Clientes</h3>
+                <p class="text-gray-600 mb-6">
+                    Administra tu base de clientes, segmenta audiencias, 
+                    crea programas de fidelización y mejora la experiencia de compra.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Base de datos de clientes</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Segmentación avanzada</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Programas de lealtad</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Historial de compras</li>
+                </ul>
+            </div>
+
+            <!-- Marketing Digital -->
+            <div class="feature-card p-8 rounded-2xl border border-gray-200" data-aos="fade-up" data-aos-delay="600">
+                <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-bullhorn text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Marketing Digital</h3>
+                <p class="text-gray-600 mb-6">
+                    Herramientas completas de marketing para promocionar tu tienda. 
+                    Email marketing, cupones, descuentos y campañas automatizadas.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Email marketing</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Cupones y descuentos</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Campañas automatizadas</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>SEO optimizado</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Advanced Features Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Características Avanzadas</h2>
+            <div class="section-divider w-24 mx-auto mb-6"></div>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Funcionalidades empresariales para llevar tu negocio al siguiente nivel
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Multi-tienda -->
+            <div data-aos="fade-right">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                    <div class="flex items-center mb-6">
+                        <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-store-alt text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">Multi-tienda</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        Gestiona múltiples tiendas desde una sola cuenta. Perfecto para empresas 
+                        con diferentes marcas o líneas de productos.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Gestión centralizada
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Inventario compartido
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Reportes consolidados
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- API y Integraciones -->
+            <div data-aos="fade-left">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                    <div class="flex items-center mb-6">
+                        <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-plug text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">API y Integraciones</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        Conecta tu tienda con sistemas externos. API REST completa para 
+                        integraciones personalizadas y automatización de procesos.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            API REST completa
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Webhooks en tiempo real
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Integraciones nativas
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Seguridad Empresarial -->
+            <div data-aos="fade-right">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                    <div class="flex items-center mb-6">
+                        <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">Seguridad Empresarial</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        Protección avanzada para tu negocio. Cumplimiento de estándares 
+                        internacionales de seguridad y protección de datos.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Certificación SSL
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Backups automáticos
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Cumplimiento GDPR
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Soporte 24/7 -->
+            <div data-aos="fade-left">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                    <div class="flex items-center mb-6">
+                        <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-headset text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">Soporte 24/7</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        Nuestro equipo de expertos está disponible las 24 horas para ayudarte. 
+                        Chat en vivo, email y soporte telefónico.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Chat en vivo
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Soporte telefónico
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Base de conocimientos
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}
+
+{% block custom_scripts %}
+<script>
+    // Inicializar AOS para animaciones
+    AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: true
+    });
+</script>
+{% endblock %}

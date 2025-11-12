@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cookies policy</title>
+ <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/velzia-custom.css') }}">
+  {% block extra_css %}
+   <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Smooth scrolling for all browsers */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+    </style>
+    {% endblock %}
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans leading-relaxed">
+  <header class="bg-gray-800 border-b border-gray-700 py-4">
+    <div class="max-w-5xl mx-auto px-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-400">Velzia</h1>
+      <a href="{{ url_for('index') }}" class="text-sm text-indigo-300 hover:text-indigo-400 transition">Volver al inicio</a>
+    </div>
+  </header>
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <h2 class="text-3xl font-bold text-indigo-400 mb-8">Política de Cookies</h2>
+    <p class="mb-4">
+      Esta Política de Cookies explica qué son las cookies, cómo se utilizan en nuestro sitio web y cómo puede controlarlas. Al utilizar nuestro sitio web, acepta el uso de cookies de acuerdo con esta Política.
+    </p>
+    <h3 class="text-2xl font-bold text-indigo-400 mb-4">¿Qué son las cookies?</h3>
+    <p class="mb-4">
+      Las cookies son pequeños archivos de texto que se almacenan en su dispositivo cuando visita nuestro sitio web. Se utilizan para mejorar la experiencia del usuario, recordar preferencias y proporcionar funcionalidades específicas.
+    </p>
+    <h3 class="text-2xl font-bold text-indigo-400 mb-4">Tipos de cookies que utilizamos</h3>
+    <p class="mb-4">
+      Utilizamos dos tipos de cookies: cookies esenciales y cookies de rendimiento.
+    </p>
+    <h4 class="text-xl font-bold text-indigo-400 mb-4">Cookies esenciales</h4>
+    <p class="mb-4">
+      Estas cookies son necesarias para que el sitio web funcione correctamente y proporcionarles una experiencia de usuario sin problemas. No se pueden desactivar.
+    </p>
+    <h4 class="text-xl font-bold text-indigo-400 mb-4">Cookies de rendimiento</h4>
+    <p class="mb-4">
+      Estas cookies nos ayudan a mejorar el rendimiento de nuestro sitio web, analizando cómo los usuarios interactúan con él. Puede optar por desactivarlas en su navegador, aunque esto puede afectar la funcionalidad del sitio.
+    </p>
+    <h4 class="text-xl font-bold text-indigo-400 mb-4">Cookies de funcionalidad</h4>
+    <p class="mb-4">
+      Estas cookies nos permiten recordar sus preferencias y proporcionar funcionalidades adicionales, como el inicio de sesión o la adición de artículos al carrito.
+    </p>
+    <h4 class="text-xl font-bold text-indigo-400 mb-4">Cookies de publicidad</h4>
+    <p class="mb-4">
+      Estas cookies se utilizan para mostrar anuncios relevantes basados en sus intereses y comportamientos. Puede optar por desactivarlas en su navegador, aunque esto puede afectar la funcionalidad del sitio.
+    </p>
+    <h4 class="text-xl font-bold text-indigo-400 mb-4">Cookies de terceros</h4>
+    <p class="mb-4">
+      Puede que nuestro sitio web utilice cookies de terceros, como analizadores de sitios web o redes sociales. Estos cookies están sujetos a la política de privacidad de los terceros y se utilizan para mejorar la funcionalidad y el análisis de nuestro sitio web.
+    </p>
+    <h4 class="text-xl font-bold text-indigo-400 mb-4">Control de cookies</h4>
+    <p class="mb-4">
+      Puede controlar y gestionar las cookies en su navegador. Generalmente, se encuentra en las configuraciones de privacidad del navegador. Sin embargo, tenga en cuenta que desactivar ciertas cookies puede afectar la funcionalidad del sitio.
+    </p>
+    <p class="mb-4">
+      Si tiene alguna pregunta o inquietud sobre nuestras cookies, no dude en ponerse en contacto con nosotros.
+    </p>
+    <p class="mb-4">
+      Esta Política de Cookies se actualiza periódicamente, por lo que recomendamos revisarla regularmente.
+    </p>
+    <p class="mb-4">
+      Gracias por confiar en Velzia.
+    </p>
+    <footer class="mt-16 text-center text-gray-400 text-sm border-t border-gray-700 pt-6">
+      <p>&copy; 2025 Velzia. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>{% block title %}{{ page_title | default('Velzia - Tu Tienda Online Profesional') }}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{{ meta_description | default('La plataforma de e-commerce más avanzada para crear y gestionar tu tienda online. Herramientas profesionales, diseño premium y soporte 24/7.') }}{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}{{ meta_keywords | default('tienda online, e-commerce, plataforma, ventas, negocio digital') }}{% endblock %}">
+    <meta name="author" content="Velzia">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="{% block og_title %}{{ page_title | default('Velzia - Tu Tienda Online Profesional') }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ meta_description | default('La plataforma de e-commerce más avanzada para crear y gestionar tu tienda online.') }}{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:image" content="{% block og_image %}{{ url_for('static', filename='images/og-image.jpg', _external=True) }}{% endblock %}">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}{{ page_title | default('Velzia - Tu Tienda Online Profesional') }}{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}{{ meta_description | default('La plataforma de e-commerce más avanzada para crear y gestionar tu tienda online.') }}{% endblock %}">
+    <meta name="twitter:image" content="{% block twitter_image %}{{ url_for('static', filename='images/twitter-card.jpg', _external=True) }}{% endblock %}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'velzia-primary': '#6366f1',
+                        'velzia-secondary': '#8b5cf6',
+                        'velzia-accent': '#06b6d4',
+                        'velzia-dark': '#0f172a',
+                        'velzia-gray': '#1e293b'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'display': ['Cal Sans', 'Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'bounce-gentle': 'bounceGentle 2s infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        bounceGentle: {
+                            '0%, 20%, 50%, 80%, 100%': { transform: 'translateY(0)' },
+                            '40%': { transform: 'translateY(-10px)' },
+                            '60%': { transform: 'translateY(-5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Velzia Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/velzia-custom.css') }}">
+    
+    <!-- Custom CSS -->
+    {% block extra_css %}
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Smooth scrolling for all browsers */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+        
+
+    </style>
+    {% endblock %}
+    
+    <!-- Page-specific CSS -->
+    {% block page_css %}{% endblock %}
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 bg-gray-900 z-50 flex items-center justify-center">
+        <div class="text-center">
+            <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-velzia-primary mx-auto mb-4"></div>
+            <p class="text-gray-400">Cargando Velzia...</p>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    {% block navigation %}
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-gray-900/95 backdrop-blur-sm border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="{{ url_for('index') }}" class="text-2xl font-bold gradient-text">
+                        Velzia
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="{{ url_for('index') }}" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition-colors">
+                            Inicio
+                        </a>
+                        <a href="{{ url_for('features') }}" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition-colors">
+                            Características
+                        </a>
+                        <a href="{{ url_for('contact') }}" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition-colors">
+                            Contacto
+                        </a>
+                        <a href="{{ url_for('faq') }}" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition-colors">
+                            FAQ
+                        </a>
+                        <a href="https://abelosh.com/tiendavirtual/" class="nav-link px-3 py-2 rounded-md text-sm font-medium bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105">
+                            Tienda virtual
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" id="mobile-menu-button" class="mobile-menu-toggle bg-gray-800 inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white transition-colors duration-200" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú de navegación">
+                        <span class="sr-only">Abrir menú principal</span>
+                        <i class="fas fa-bars h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu overlay -->
+        <div class="md:hidden mobile-menu-overlay fixed top-16 bottom-0 left-0 right-0 z-40 bg-black bg-opacity-50 opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out" id="mobile-menu-overlay"></div>
+        
+        <!-- Mobile menu -->
+        <div class="md:hidden mobile-menu fixed top-16 bottom-0 right-0 z-50 w-4/5 max-w-xs bg-gray-800 shadow-xl transform translate-x-full transition-transform duration-300 ease-in-out" id="mobile-menu" aria-hidden="true">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gray-800">
+                <a href="{{ url_for('index') }}" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition-colors">
+                    Inicio
+                </a>
+                <a href="{{ url_for('features') }}" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition-colors">
+                    Características
+                </a>
+                <a href="{{ url_for('contact') }}" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition-colors">
+                    Contacto
+                </a>
+                <a href="{{ url_for('faq') }}" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition-colors">
+                    FAQ
+                </a>
+                <a href="#login" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 transition-all duration-300 mt-2">
+                    Acceder
+                </a>
+            </div>
+        </div>
+    </nav>
+    {% endblock %}
+    
+    <!-- Main Content -->
+    <main class="pt-18">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    {% block footer %}
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Logo y descripción -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-velzia-primary to-velzia-secondary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-store text-white text-lg" aria-hidden="true"></i>
+                        </div>
+                        <span class="text-2xl font-bold">Velzia</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        La plataforma de e-commerce más avanzada para crear y gestionar tu tienda online. 
+                        Herramientas profesionales, diseño premium y soporte 24/7.
+                    </p>        
+                    <!-- Redes sociales -->
+                    <div class="flex space-x-4">
+                        <a href="https://facebook.com/velzia" 
+                           class="text-gray-400 hover:text-white transition-colors"
+                           aria-label="Síguenos en Facebook">
+                            <i class="fab fa-facebook-f text-xl" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://twitter.com/velzia" 
+                           class="text-gray-400 hover:text-white transition-colors"
+                           aria-label="Síguenos en Twitter">
+                            <i class="fab fa-twitter text-xl" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/velzia" 
+                           class="text-gray-400 hover:text-white transition-colors"
+                           aria-label="Síguenos en LinkedIn">
+                            <i class="fab fa-linkedin-in text-xl" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://instagram.com/velzia" 
+                           class="text-gray-400 hover:text-white transition-colors"
+                           aria-label="Síguenos en Instagram">
+                            <i class="fab fa-instagram text-xl" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Enlaces rápidos -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="{{ url_for('index') }}" class="text-gray-400 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="{{ url_for('features') }}" class="text-gray-400 hover:text-white transition-colors">Características</a></li>
+                        <li><a href="{{ url_for('faq') }}" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="{{ url_for('contact') }}" class="text-gray-400 hover:text-white transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Soporte -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Soporte</h4>
+                    <ul class="space-y-2">
+                        <li><a href="{{ url_for('index') }}" class="text-gray-400 hover:text-white transition-colors">Ingresar</a></li>
+                        <li><a href="mailto:velziasoporte@gmail.com" class="text-gray-400 hover:text-white transition-colors">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Línea divisoria y enlaces legales -->
+            <div class="border-t border-gray-800 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 mb-4 md:mb-0">
+                        © 2025 Velzia. Todos los derechos reservados.
+                    </p>
+                    <div class="flex flex-wrap justify-center md:justify-end space-x-6">
+                        <a href="{{ url_for('privacy_policy') }}" class="text-gray-400 hover:text-white transition-colors text-sm">Política de Privacidad</a>
+                        <a href="{{ url_for('terms_conditions') }}" class="text-gray-400 hover:text-white transition-colors text-sm">Términos de Servicio</a>
+                        <a href="{{ url_for('cookie_policy') }}" class="text-gray-400 hover:text-white transition-colors text-sm">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+    
+    <!-- Scripts -->
+    {% block scripts %}
+    <!-- External Libraries -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Core JavaScript - ORDEN CRÍTICO -->
+    <script src="{{ url_for('static', filename='js/core/config.js') }}?v=6.0"></script>
+    <script src="{{ url_for('static', filename='js/core/velzia.js') }}?v=6.0"></script>
+    <script src="{{ url_for('static', filename='js/core/utils.js') }}?v=5.0"></script>
+    <script src="{{ url_for('static', filename='js/core/app.js') }}?v=5.0"></script>
+    
+    <!-- Velzia Main Entry Point - Inicializar sistema antes de componentes -->
+    <script src="{{ url_for('static', filename='js/velzia-common.js') }}?v=6.0"></script>
+    
+    <!-- Componentes - Cargar después del sistema core -->
+    <script src="{{ url_for('static', filename='js/components/navigation.js') }}?v=6.0"></script>
+    <script src="{{ url_for('static', filename='js/components/forms.js') }}?v=5.0"></script>
+    <script src="{{ url_for('static', filename='js/components/modals.js') }}?v=5.0"></script>
+    <script src="{{ url_for('static', filename='js/components/notifications.js') }}?v=5.0"></script>
+    <!-- <script src="{{ url_for('static', filename='js/components/carousel.js') }}"></script> -->
+    <script src="{{ url_for('static', filename='js/components/tooltips.js') }}?v=5.0"></script>
+    <script src="{{ url_for('static', filename='js/components/animations.js') }}?v=6.0"></script>
+    <script src="{{ url_for('static', filename='js/components/scroll-to-top.js') }}?v=6.0"></script>
+    
+    <!-- Scripts adicionales -->
+    {% block scripts_before_app %}{% endblock %}
+    {% block component_scripts_after %}{% endblock %}
+    {% block page_scripts_after %}{% endblock %}
+    {% block extra_scripts %}{% endblock %}
+    {% endblock %}
+    
+    <!-- Initialization Script -->
+    <script>
+
+        
+        // Initialize AOS animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar elementos críticos del menú
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (!mobileMenuButton || !mobileMenu) {
+                console.error('❌ Elementos del menú móvil no encontrados');
+            }
+            
+            // Inicializar AOS (Animate On Scroll)
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 800,
+                    easing: 'ease-in-out',
+                    once: true,
+                    offset: 100
+                });
+            }
+            
+            // Hide loading screen
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                setTimeout(() => {
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 300);
+                }, 500);
+            }
+        });
+        
+        // Ocultar botón "Comenzar ahora" en página de inicio
+         function hideFooterCTAOnHomePage() {
+             const footerCTA = document.getElementById('footer-cta-button');
+             if (!footerCTA) return;
+             
+             // Detectar si estamos en la página de inicio de Velzia
+             const path = window.location.pathname;
+             const isVelziaHomePage = path === '/velzia' || path === '/velzia/';
+             
+             if (isVelziaHomePage) {
+                 footerCTA.style.display = 'none';
+             } else {
+                 footerCTA.style.display = 'block';
+             }
+         }
+        
+        // Ejecutar al cargar la página
+        hideFooterCTAOnHomePage();
+        
+        // También ejecutar cuando cambie la URL (para SPAs)
+        window.addEventListener('popstate', hideFooterCTAOnHomePage);
+ 
+     </script>
+</body>
+</html>

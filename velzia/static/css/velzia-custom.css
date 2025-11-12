@@ -1,0 +1,345 @@
+/* ===================================================================
+   VELZIA CUSTOM STYLES - Estilos personalizados centralizados
+   ================================================================= */
+
+/* ✅ PREVENCIÓN DE OVERFLOW HORIZONTAL */
+html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ✅ CONTENEDOR PRINCIPAL RESPONSIVO */
+.main-container {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+/* ===================================================================
+   GRADIENTES Y EFECTOS VISUALES
+   ================================================================= */
+
+.gradient-bg {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.glass-effect {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-pattern {
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(6, 182, 212, 0.15) 0%, transparent 50%);
+}
+
+/* ===================================================================
+   ANIMACIONES
+   ================================================================= */
+
+.floating {
+    animation: floating 6s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+    from { box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); }
+    to { box-shadow: 0 0 40px rgba(99, 102, 241, 0.8); }
+}
+
+/* ✅ ANIMACIONES PARA EL MENÚ MÓVIL MEJORADAS */
+.animate-fadeIn {
+    animation: fadeIn 0.3s ease-in-out forwards;
+}
+
+.animate-slideDown {
+    animation: slideDown 0.3s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fadeOut {
+    animation: fadeOut 0.2s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* ===================================================================
+   COMPONENTES DE NAVEGACIÓN
+   ================================================================= */
+
+/* Estilos adicionales para el menú hamburguesa */
+#mobile-menu-button {
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 60; /* Asegurar que esté por encima del menú */
+}
+
+/* ✅ BREAKPOINTS CORREGIDOS PARA MENÚ MÓVIL */
+/* Ocultar botón hamburguesa en pantallas >= 768px (md) */
+@media (min-width: 768px) {
+    #mobile-menu-button {
+        display: none !important;
+    }
+    
+    #mobile-menu {
+        display: none !important;
+    }
+}
+
+/* Mostrar botón hamburguesa solo en pantallas < 768px */
+@media (max-width: 767px) {
+    #mobile-menu-button {
+        display: flex !important;
+    }
+}
+
+/* Estilos optimizados para menú móvil con animación de deslizamiento */
+#mobile-menu {
+    /* Overlay para cerrar el menú */
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+#mobile-menu::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#mobile-menu.translate-x-0::before {
+    opacity: 1;
+}
+
+/* Mejorar la transición de deslizamiento */
+#mobile-menu.translate-x-0 {
+    transform: translateX(0);
+}
+
+#mobile-menu.translate-x-full {
+    transform: translateX(100%);
+}
+
+/* Estilos para el contenido del menú móvil */
+#mobile-menu .mobile-menu-content {
+    height: 100vh;
+    overflow-y: auto;
+    padding-top: 1rem;
+}
+
+/* ===================================================================
+   COMPONENTES DE FAQ
+   ================================================================= */
+
+.faq-accordion {
+    transition: all 0.3s ease;
+}
+
+.faq-accordion:hover {
+    background-color: #f8fafc;
+}
+
+.faq-content {
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    overflow: hidden;
+}
+
+.faq-icon {
+    transition: transform 0.3s ease;
+}
+
+.faq-accordion[aria-expanded="true"] .faq-icon {
+    transform: rotate(180deg);
+}
+
+/* Estilos para búsqueda de FAQ */
+.search-highlight {
+    background-color: #fef3c7;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+}
+
+/* ===================================================================
+   COMPONENTES DE FORMULARIOS
+   ================================================================= */
+
+.form-field-error {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.form-field-success {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.error-message {
+    font-size: 0.875rem;
+    color: #ef4444;
+    margin-top: 0.25rem;
+}
+
+.success-message {
+    font-size: 0.875rem;
+    color: #10b981;
+    margin-top: 0.25rem;
+}
+
+/* ===================================================================
+   COMPONENTES DE UTILIDAD
+   ================================================================= */
+
+/* Scroll to top button */
+.scroll-to-top {
+    transition: all 0.3s ease;
+    transform: translateY(100px);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.scroll-to-top.visible {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Loading states */
+.loading-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ===================================================================
+   COMPONENTES DE CARACTERÍSTICAS
+   ================================================================= */
+
+.feature-card {
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.feature-icon {
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.1);
+}
+
+/* ===================================================================
+   RESPONSIVE UTILITIES
+   ================================================================= */
+
+/* Mejoras para dispositivos móviles */
+@media (max-width: 640px) {
+    .hero-section {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+    
+    .hero-title {
+        font-size: 2.25rem;
+        line-height: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+    }
+}
+
+/* Mejoras para tablets */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .hero-section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+}
+
+/* ===================================================================
+   ACCESIBILIDAD
+   ================================================================= */
+
+/* Focus states mejorados */
+.focus-visible:focus {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+/* Reducir movimiento para usuarios que lo prefieren */
+@media (prefers-reduced-motion: reduce) {
+    .floating,
+    .pulse-glow,
+    .animate-fadeIn,
+    .animate-slideDown,
+    .animate-fadeOut {
+        animation: none;
+    }
+    
+    .feature-card,
+    .feature-icon,
+    .faq-accordion,
+    .faq-content,
+    .faq-icon {
+        transition: none;
+    }
+}
+
+/* ===================================================================
+   MODO OSCURO (PREPARACIÓN FUTURA)
+   ================================================================= */
+
+@media (prefers-color-scheme: dark) {
+    /* Estilos para modo oscuro se pueden agregar aquí en el futuro */
+}

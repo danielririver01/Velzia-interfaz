@@ -1,0 +1,276 @@
+/**
+ * Velzia - Hoja de Estilos Principal
+ * Importa todos los módulos CSS de la aplicación
+ * 
+ * Estructura:
+ * 1. Core - Fundamentos y variables
+ * 2. Components - Componentes reutilizables
+ * 3. Pages - Estilos específicos de páginas
+ */
+
+/* === CORE STYLES === */
+/* Variables globales y configuración base */
+@import url('./core/variables.css');
+
+/* Reset CSS y estilos fundamentales */
+@import url('./core/base.css');
+
+/* Utilidades de layout y espaciado */
+@import url('./core/layout.css');
+
+/* Clases de utilidad generales */
+@import url('./core/utilities.css');
+
+/* === COMPONENT STYLES === */
+/* Navegación y menús */
+@import url('./components/navigation.css');
+
+/* Formularios y elementos de entrada */
+@import url('./components/forms.css');
+
+/* Tarjetas y contenedores */
+@import url('./components/cards.css');
+
+/* Modales, acordeones y elementos interactivos */
+@import url('./components/modals.css');
+
+/* === PAGE STYLES === */
+/* Página principal */
+@import url('./pages/index.css');
+
+/* Página de características */
+@import url('./pages/features.css');
+
+/* Página de preguntas frecuentes */
+@import url('./pages/faq.css');
+
+/* Página de contacto */
+@import url('./pages/contact.css');
+
+/* === EXISTING STYLES === */
+/* Carrusel de imágenes existente */
+@import url('./image-carousel.css');
+
+/**
+ * Estilos globales adicionales
+ * Para elementos que no encajan en categorías específicas
+ */
+
+/* Smooth scroll para toda la aplicación */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Mejoras de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Estilos para elementos de carga */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    cursor: wait;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--velzia-primary);
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Estilos para elementos deshabilitados */
+.disabled,
+[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Estilos para elementos ocultos pero accesibles */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Estilos para skip links */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--velzia-primary);
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    border-radius: var(--velzia-border-radius-sm);
+    z-index: var(--velzia-z-modal);
+    transition: top var(--velzia-transition-fast);
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+
+/* Estilos para elementos de debug (solo en desarrollo) */
+.debug {
+    border: 2px dashed red !important;
+    background: rgba(255, 0, 0, 0.1) !important;
+}
+
+.debug::before {
+    content: 'DEBUG';
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: red;
+    color: white;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: bold;
+    z-index: 9999;
+}
+
+/* Estilos para impresión */
+@media print {
+    /* Ocultar elementos no necesarios en impresión */
+    .navbar,
+    .chat-widget,
+    .floating-elements,
+    .btn,
+    .modal,
+    .tooltip {
+        display: none !important;
+    }
+    
+    /* Ajustar colores para impresión */
+    * {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+    }
+    
+    /* Mejorar legibilidad de enlaces */
+    a::after {
+        content: ' (' attr(href) ')';
+        font-size: 0.8em;
+        color: #666;
+    }
+    
+    /* Evitar saltos de página en elementos importantes */
+    .card,
+    .feature-card,
+    .faq-item {
+        break-inside: avoid;
+    }
+}
+
+/* Estilos para modo de alto contraste */
+@media (prefers-contrast: high) {
+    :root {
+        --velzia-text-primary: #000000;
+        --velzia-text-secondary: #333333;
+        --velzia-bg-primary: #ffffff;
+        --velzia-bg-secondary: #f5f5f5;
+        --velzia-primary: #0000ff;
+        --velzia-border: #000000;
+    }
+    
+    .btn,
+    .card,
+    .form-input {
+        border: 2px solid var(--velzia-border) !important;
+    }
+}
+
+/* Estilos para dispositivos con hover limitado */
+@media (hover: none) {
+    .card:hover,
+    .btn:hover,
+    .feature-card:hover {
+        transform: none !important;
+    }
+}
+
+/* Optimizaciones de rendimiento */
+.will-change-transform {
+    will-change: transform;
+}
+
+.will-change-opacity {
+    will-change: opacity;
+}
+
+.gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* Estilos para elementos sticky en Safari */
+@supports (-webkit-backdrop-filter: blur(10px)) {
+    .navbar,
+    .faq-categories,
+    .features-nav {
+        -webkit-backdrop-filter: var(--velzia-glass-blur);
+    }
+}
+
+/* Fallback para navegadores sin soporte de CSS Grid */
+@supports not (display: grid) {
+    .features-grid,
+    .cards-grid,
+    .comparison-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--velzia-spacing-lg);
+    }
+    
+    .features-grid > *,
+    .cards-grid > * {
+        flex: 1 1 300px;
+    }
+}
+
+/* Estilos para elementos con animaciones pausadas */
+.paused {
+    animation-play-state: paused !important;
+}
+
+/* Estilos para elementos en modo de edición */
+.editable {
+    outline: 2px dashed var(--velzia-primary);
+    outline-offset: 2px;
+}
+
+.editable:focus {
+    outline-style: solid;
+    background: rgba(99, 102, 241, 0.05);
+}

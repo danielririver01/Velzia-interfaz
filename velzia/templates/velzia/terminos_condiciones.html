@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Términos y Condiciones | Velzia</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/velzia-custom.css') }}">
+  {% block extra_css %}
+   <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Smooth scrolling for all browsers */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+    </style>
+    {% endblock %}
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans leading-relaxed">
+  <header class="bg-gray-800 border-b border-gray-700 py-4">
+    <div class="max-w-5xl mx-auto px-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-400">Velzia</h1>
+      <a href="{{ url_for('index') }}" class="text-sm text-indigo-300 hover:text-indigo-400 transition">Volver al inicio</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-12 space-y-10">
+    <section>
+      <h2 class="text-3xl font-bold mb-4 text-indigo-400">Términos y Condiciones</h2>
+      <p>Bienvenido a Velzia. Al acceder o utilizar nuestros servicios, usted acepta cumplir estos Términos y Condiciones. Si no está de acuerdo, no debe usar la plataforma. Le recomendamos leer este documento cuidadosamente antes de continuar.</p>
+    </section>
+
+    <section>
+      <h3 class="text-2xl font-semibold mt-8 mb-2 text-indigo-300">1. Aceptación y modificaciones</h3>
+      <p>Velzia se reserva el derecho de modificar estos Términos en cualquier momento. Las modificaciones entrarán en vigor una vez publicadas en la plataforma. El uso continuo de los servicios después de dichas modificaciones constituye su aceptación de los términos actualizados.</p>
+    </section>
+
+    <section>
+      <h3 class="text-2xl font-semibold mt-8 mb-2 text-indigo-300">2. Descripción del servicio</h3>
+      <p>Velzia es una plataforma SaaS (Software como Servicio) diseñada para ofrecer herramientas de desarrollo y gestión de proyectos digitales. El acceso y uso de las funcionalidades dependerá del tipo de plan contratado por el usuario.</p>
+    </section>
+
+    <section>
+      <h3 class="text-2xl font-semibold mt-8 mb-2 text-indigo-300">3. Registro y seguridad de la cuenta</h3>
+      <p>Para acceder a ciertas funciones, debe crear una cuenta con información veraz, completa y actualizada. Usted es responsable de mantener la confidencialidad de sus credenciales y de toda actividad realizada bajo su cuenta.</p>
+      <p>Velzia no se hace responsable de pérdidas derivadas del uso no autorizado de su cuenta.</p>
+    </section>
+
+    <section>
+      <h3 class="text-2xl font-semibold mt-8 mb-2 text-indigo-300">4. Pagos, facturación y cancelaciones</h3>
+      <p>Al adquirir un plan, usted autoriza a Velzia a procesar los pagos de acuerdo con la información proporcionada. Las suscripciones se renuevan automáticamente al final de cada período, salvo que sean canceladas antes de la fecha de renovación.</p>
+      <p>Los pagos no son reembolsables, salvo en casos de errores técnicos atribuibles a Velzia o conforme a la legislación aplicable.</p>
+    </section>
+
+    <section>
+      <h3 class="text-2xl font-semibold mt-8 mb-2 text-indigo-300">5. Propiedad intelectual</h3>
+      <p>El software, código fuente, diseño, logotipos y otros elementos de Velzia son propiedad exclusiva de la empresa o de sus licenciantes. Usted obtiene una licencia limitada, no exclusiva y revocable para usar la plataforma conforme a estos términos.</p>
+      <p>Queda prohibido modificar, copiar, distribuir o crear trabajos derivados sin autorización previa por escrito.</p>
+    </section>
+
+    <section>
+      <h3 class="text-2xl font-semibold mt-8 mb-2 text-indigo-300">6. Privacidad y protección de datos</h3>
+      <p>Velzia cumple con las leyes de protección de datos aplicables. La recopilación, uso y almacenamiento de información personal se rigen por nuestra <a href="/politica-de-privacidad" class="text-indigo-400 hover:underline">Política de Privacidad</a>. No compartimos datos con terceros sin su consentimiento, salvo requerimiento legal.</p>
+    </section>
+
+    <section>
+      <h3 class="text-2xl font-semibold mt-8 mb-2 text-indigo-300">7. Uso permitido y restricciones</h3>
+      <p>El usuario se compromete a no utilizar la plataforma para actividades ilícitas, fraudulentas o que puedan dañar el funcionamiento del servicio o la experiencia de otros usuarios. Cualquier violación puede resultar en la suspensión o cancelación de la cuenta.</p>
+    </section>
+
+    <section>
+      <h3 class="text-2xl font-semibold mt-8 mb-2 text-indigo-300">8. Limitación de responsabilidad</h3>
+      <p>Velzia no garantiza que el servicio esté libre de errores o interrupciones. En ningún caso será responsable por daños indirectos, pérdida de ingresos o datos, incluso si se le ha advertido de la posibilidad de dichos daños.</p>
+      <p>El uso de la plataforma se realiza bajo su propio riesgo.</p>
+    </section>
+
+    <section>
+      <h3 class="text-2xl font-semibold mt-8 mb-2 text-indigo-300">9. Resolución de disputas</h3>
+      <p>Cualquier controversia relacionada con estos términos se regirá por las leyes del país en el que Velzia esté registrada y será resuelta ante los tribunales competentes de dicha jurisdicción.</p>
+    </section>
+
+    <section>
+      <h3 class="text-2xl font-semibold mt-8 mb-2 text-indigo-300">10. Contacto</h3>
+      <p>Si tiene preguntas, inquietudes o necesita asistencia, puede comunicarse con nosotros a través del correo <a href="mailto:soporte@velzia.com" class="text-indigo-400 hover:underline">soporte@velzia.com</a> o mediante el centro de ayuda disponible en la plataforma.</p>
+    </section>
+
+    <footer class="mt-16 text-center text-gray-400 text-sm border-t border-gray-700 pt-6">
+      <p>&copy; 2025 Velzia. Todos los derechos reservados.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,273 @@
+{% extends "velzia/base.html" %}
+
+{% block title %}{{ page_title | default('Velzia - Tu Tienda Online Profesional') }}{% endblock %}
+{% block meta_description %}{{ meta_description | default('La plataforma de e-commerce más avanzada para crear y gestionar tu tienda online. Herramientas profesionales, diseño premium y soporte 24/7.') }}{% endblock %}
+
+{% block page_css %}
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'velzia-primary': '#6366f1',
+                    'velzia-secondary': '#8b5cf6',
+                    'velzia-accent': '#06b6d4',
+                    'velzia-dark': '#0f172a',
+                    'velzia-gray': '#1e293b'
+                },
+                fontFamily: {
+                    'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    'display': ['Cal Sans', 'Inter', 'system-ui', 'sans-serif']
+                }
+            }
+        }
+    }
+</script>
+{% endblock %}
+
+{% block content %}
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center hero-pattern overflow-hidden pt-20">
+        <!-- Background Elements -->
+        <div class="absolute inset-0">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-velzia-primary opacity-10 rounded-full blur-3xl floating"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-velzia-secondary opacity-10 rounded-full blur-3xl floating" style="animation-delay: -3s;"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-velzia-accent opacity-10 rounded-full blur-3xl floating" style="animation-delay: -1.5s;"></div>
+        </div>
+        
+        <!-- ✅ OVERLAY OSCURO SUAVE para mejor contraste -->
+        <div class="absolute inset-0 bg-black/5"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div data-aos="fade-up" data-aos-duration="1000">
+                <!-- Badge -->
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-white/40 backdrop-blur-sm border border-white/30 mb-8">
+                    <span class="text-gray-800 text-sm font-medium">Una solución completa para e-commerce en Colombia</span>
+                </div>
+                
+                <!-- Main Headline -->
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                    Crea tu tienda online
+                    <span class="block gradient-text">profesional</span>
+                </h1>
+                
+                <!-- Subheadline -->
+                <div class="bg-white/40 backdrop-blur-sm px-4 sm:px-6 py-4 rounded-xl border border-white/30 mb-8 max-w-4xl mx-auto">
+                    <p class="text-lg sm:text-xl md:text-2xl text-gray-800 leading-relaxed">
+                        La plataforma más avanzada para crear, gestionar y hacer crecer tu negocio online. 
+                        <span class="text-gray-900 font-semibold">Sin complicaciones técnicas.</span>
+                    </p>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <div class="flex justify-center items-center mb-12 px-4">
+                    <a href="https://abelosh.com/tiendavirtual" 
+                       class="bg-white text-velzia-primary px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 w-full sm:w-auto text-center max-w-xs">
+                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        Tienda Virtual
+                    </a>
+                </div>
+                
+                <!-- Trust Indicators -->
+                <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 lg:space-x-8 text-gray-700 px-4">
+                    <div class="flex items-center bg-white/30 backdrop-blur-sm px-3 sm:px-4 py-2 rounded-lg text-sm sm:text-base">
+                        <i class="fas fa-shield-alt text-green-600 mr-2"></i>
+                        <span class="font-medium">100% Seguro</span>
+                    </div>
+                    <div class="flex items-center bg-white/30 backdrop-blur-sm px-3 sm:px-4 py-2 rounded-lg text-sm sm:text-base">
+                        <i class="fas fa-clock text-blue-600 mr-2"></i>
+                        <span class="font-medium">Configuración en 5 min</span>
+                    </div>
+                    <div class="flex items-center bg-white/30 backdrop-blur-sm px-3 sm:px-4 py-2 rounded-lg text-sm sm:text-base">
+                        <i class="fas fa-headset text-purple-600 mr-2"></i>
+                        <span class="font-medium">Soporte 24/7</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="py-20 bg-gray-50 pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    Todo lo que necesitas para
+                    <span class="gradient-text">triunfar online</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Herramientas profesionales diseñadas para hacer crecer tu negocio. 
+                    Sin complicaciones técnicas, solo resultados.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-gradient-to-r from-velzia-primary to-velzia-secondary rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-store text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Tienda Profesional</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Crea una tienda online impresionante con nuestro constructor visual. 
+                        Diseños profesionales que se adaptan a cualquier dispositivo.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-gradient-to-r from-velzia-secondary to-velzia-accent rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Analytics Avanzados</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Conoce a tus clientes con métricas detalladas. 
+                        Toma decisiones inteligentes basadas en datos reales.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-velzia-accent to-velzia-primary rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-credit-card text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Pagos Integrados</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Acepta pagos de forma segura con MercadoPago. 
+                        Procesa tarjetas, transferencias y más métodos de pago.
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">100% Responsive</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Tu tienda se ve perfecta en cualquier dispositivo. 
+                        Optimizada para móviles, tablets y escritorio.
+                    </p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Gestión de Clientes</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Administra tus clientes, pedidos y inventario desde un solo lugar. 
+                        Herramientas profesionales para tu negocio.
+                    </p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-headset text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Soporte Premium</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Nuestro equipo está aquí para ayudarte 24/7. 
+                        Soporte técnico especializado cuando lo necesites.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Why Choose Velzia Section -->
+    <section class="py-20 bg-white pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    ¿Por qué elegir <span class="gradient-text">Velzia</span>?
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    No somos solo otra plataforma de e-commerce. Somos tu socio estratégico para el éxito online.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div data-aos="fade-right">
+                    <div class="space-y-8">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gradient-to-r from-velzia-primary to-velzia-secondary rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-bolt text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-2">Configuración Instantánea</h3>
+                                <p class="text-gray-600">
+                                    Tu tienda estará lista en menos de 5 minutos. Sin complicaciones técnicas, 
+                                    sin conocimientos de programación. Solo configura y vende.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gradient-to-r from-velzia-secondary to-velzia-accent rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-shield-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-2">Seguridad Avanzada</h3>
+                                <p class="text-gray-600">
+                                    Tus datos y los de tus clientes están protegidos con tecnologías de seguridad 
+                                    robustas. Implementamos SSL, encriptación de datos y backups periódicos para 
+                                    mantener tu información segura.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gradient-to-r from-velzia-accent to-velzia-primary rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-chart-bar text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-2">Potencial de Crecimiento</h3>
+                                <p class="text-gray-600">
+                                    Herramientas diseñadas para ayudar a tu negocio a aumentar sus ventas
+                                    y optimizar sus operaciones comerciales.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Content - Stats -->
+                <div class="bg-gradient-to-br from-velzia-primary to-velzia-secondary rounded-3xl p-8 text-white" data-aos="fade-left">
+                    <h3 class="text-3xl font-bold mb-8 text-center">Resultados Reales</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold mb-2">Mejora</div>
+                            <div class="text-sm opacity-90">Potencial en ventas</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold mb-2">Rápida</div>
+                            <div class="text-sm opacity-90">Configuración inicial</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold mb-2">Alta</div>
+                            <div class="text-sm opacity-90">Disponibilidad</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold mb-2">Amplio</div>
+                            <div class="text-sm opacity-90">Horario de soporte</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

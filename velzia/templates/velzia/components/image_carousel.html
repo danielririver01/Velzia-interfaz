@@ -1,0 +1,46 @@
+<!-- Carrusel de Imágenes -->
+<div class="image-carousel-container relative overflow-hidden rounded-xl shadow-2xl">
+    <!-- Imágenes del carrusel -->
+    <div class="image-carousel-items flex transition-transform duration-500 ease-in-out">
+        <div class="image-carousel-item min-w-full relative">
+            <img src="{{ url_for('static', filename='images/carousel/slide1.jpg') }}" alt="Dashboard Velzia" class="w-full h-full object-cover">
+            <div class="image-info absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white">
+                <h3 class="text-xl font-bold">Dashboard Intuitivo</h3>
+                <p class="text-sm opacity-90">Gestiona tu negocio con nuestra interfaz fácil de usar</p>
+            </div>
+        </div>
+        <div class="image-carousel-item min-w-full relative">
+            <img src="{{ url_for('static', filename='images/carousel/slide2.jpg') }}" alt="Inventario Velzia" class="w-full h-full object-cover">
+            <div class="image-info absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white">
+                <h3 class="text-xl font-bold">Control de Inventario</h3>
+                <p class="text-sm opacity-90">Mantén el control total de tus productos en tiempo real</p>
+            </div>
+        </div>
+        <div class="image-carousel-item min-w-full relative">
+            <img src="{{ url_for('static', filename='images/carousel/slide3.jpg') }}" alt="Analíticas Velzia" class="w-full h-full object-cover">
+            <div class="image-info absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white">
+                <h3 class="text-xl font-bold">Analíticas Avanzadas</h3>
+                <p class="text-sm opacity-90">Toma decisiones basadas en datos con nuestros informes detallados</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controles de navegación -->
+    <button class="carousel-control prev absolute top-1/2 left-4 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white rounded-full p-2 backdrop-blur-sm transition-all z-10">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+    </button>
+    <button class="carousel-control next absolute top-1/2 right-4 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white rounded-full p-2 backdrop-blur-sm transition-all z-10">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+    </button>
+
+    <!-- Indicadores de posición -->
+    <div class="carousel-indicators absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
+        <button class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/60 transition-all active" data-index="0"></button>
+        <button class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/60 transition-all" data-index="1"></button>
+        <button class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/60 transition-all" data-index="2"></button>
+    </div>
+</div>

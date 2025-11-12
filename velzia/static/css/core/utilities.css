@@ -1,0 +1,342 @@
+/**
+ * Velzia - Utilidades CSS
+ * Clases utilitarias para efectos, animaciones y estilos comunes
+ */
+
+/* === EFECTOS DE GRADIENTE === */
+.gradient-bg {
+    background: var(--velzia-gradient-bg);
+}
+
+.gradient-text {
+    background: var(--velzia-gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* === EFECTOS DE VIDRIO === */
+.glass-effect {
+    background: var(--velzia-glass-bg);
+    backdrop-filter: var(--velzia-glass-backdrop);
+    border: 1px solid var(--velzia-glass-border);
+}
+
+/* === PATRONES DE FONDO === */
+.hero-pattern {
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(6, 182, 212, 0.15) 0%, transparent 50%);
+}
+
+.hero-pattern-contact {
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+}
+
+/* === DIVISORES === */
+.section-divider {
+    background: var(--velzia-gradient-divider);
+    height: 2px;
+}
+
+/* === ANIMACIONES === */
+@keyframes floating {
+    0%, 100% { 
+        transform: translateY(0px); 
+    }
+    50% { 
+        transform: translateY(-20px); 
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* === CLASES DE ANIMACIÓN === */
+.floating {
+    animation: floating 6s ease-in-out infinite;
+}
+
+.pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slideDown {
+    animation: slideDown 0.3s ease-out;
+}
+
+.animate-fadeOut {
+    animation: fadeOut 0.2s ease-out;
+}
+
+/* === TRANSICIONES === */
+.transition-all {
+    transition: all var(--velzia-transition-normal);
+}
+
+.transition-colors {
+    transition: color var(--velzia-transition-fast), 
+                background-color var(--velzia-transition-fast),
+                border-color var(--velzia-transition-fast);
+}
+
+.transition-transform {
+    transition: transform var(--velzia-transition-normal);
+}
+
+.transition-opacity {
+    transition: opacity var(--velzia-transition-normal);
+}
+
+/* === TRANSFORMACIONES === */
+.transform {
+    transform: translateZ(0);
+}
+
+.scale-105 {
+    transform: scale(1.05);
+}
+
+.scale-110 {
+    transform: scale(1.1);
+}
+
+.rotate-180 {
+    transform: rotate(180deg);
+}
+
+.translate-y-1 {
+    transform: translateY(0.25rem);
+}
+
+.translate-y-2 {
+    transform: translateY(0.5rem);
+}
+
+.-translate-y-2 {
+    transform: translateY(-0.5rem);
+}
+
+.-translate-y-10 {
+    transform: translateY(-2.5rem);
+}
+
+/* === SOMBRAS === */
+.shadow-sm {
+    box-shadow: var(--velzia-shadow-sm);
+}
+
+.shadow-md {
+    box-shadow: var(--velzia-shadow-md);
+}
+
+.shadow-lg {
+    box-shadow: var(--velzia-shadow-lg);
+}
+
+.shadow-xl {
+    box-shadow: var(--velzia-shadow-xl);
+}
+
+.shadow-2xl {
+    box-shadow: var(--velzia-shadow-2xl);
+}
+
+.shadow-none {
+    box-shadow: none;
+}
+
+/* === HOVER EFFECTS === */
+.hover\:scale-105:hover {
+    transform: scale(1.05);
+}
+
+.hover\:scale-110:hover {
+    transform: scale(1.1);
+}
+
+.hover\:-translate-y-1:hover {
+    transform: translateY(-0.25rem);
+}
+
+.hover\:-translate-y-2:hover {
+    transform: translateY(-0.5rem);
+}
+
+.hover\:shadow-lg:hover {
+    box-shadow: var(--velzia-shadow-lg);
+}
+
+.hover\:shadow-xl:hover {
+    box-shadow: var(--velzia-shadow-xl);
+}
+
+/* === FOCUS EFFECTS === */
+.focus\:outline-none:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
+
+.focus\:ring-2:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--velzia-primary);
+}
+
+.focus\:ring-velzia:focus {
+    box-shadow: 0 0 0 2px var(--velzia-primary);
+}
+
+/* === BORDES REDONDEADOS === */
+.rounded-sm {
+    border-radius: var(--velzia-border-radius-sm);
+}
+
+.rounded-md {
+    border-radius: var(--velzia-border-radius-md);
+}
+
+.rounded-lg {
+    border-radius: var(--velzia-border-radius-lg);
+}
+
+.rounded-xl {
+    border-radius: var(--velzia-border-radius-xl);
+}
+
+.rounded-full {
+    border-radius: var(--velzia-border-radius-full);
+}
+
+/* === OPACIDAD === */
+.opacity-0 {
+    opacity: 0;
+}
+
+.opacity-25 {
+    opacity: 0.25;
+}
+
+.opacity-50 {
+    opacity: 0.5;
+}
+
+.opacity-75 {
+    opacity: 0.75;
+}
+
+.opacity-100 {
+    opacity: 1;
+}
+
+/* === Z-INDEX === */
+.z-10 {
+    z-index: 10;
+}
+
+.z-20 {
+    z-index: 20;
+}
+
+.z-30 {
+    z-index: 30;
+}
+
+.z-40 {
+    z-index: 40;
+}
+
+.z-50 {
+    z-index: 50;
+}
+
+/* === CURSOR === */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.cursor-not-allowed {
+    cursor: not-allowed;
+}
+
+.cursor-default {
+    cursor: default;
+}
+
+/* === SELECCIÓN DE USUARIO === */
+.select-none {
+    user-select: none;
+}
+
+.select-text {
+    user-select: text;
+}
+
+.select-all {
+    user-select: all;
+}
+
+/* === RESPONSIVE UTILITIES === */
+@media (max-width: 767px) {
+    .mobile-only {
+        display: block;
+    }
+    
+    .desktop-only {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .mobile-only {
+        display: none;
+    }
+    
+    .desktop-only {
+        display: block;
+    }
+}
